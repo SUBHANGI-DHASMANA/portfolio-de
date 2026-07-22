@@ -22,7 +22,7 @@ export default function Experience() {
       id: "fitelo-ce",
       company: "Fitelo",
       location: "Gurugram",
-      role: "Customer Engineering",
+      role: "Data Engineering",
       period: "Dec 2025 – Present",
       inputs: ["BigQuery", "Google Cloud Run (GCR)", "GCP Billing API", "Google Compute Engine (GCE)", "Slack API", "Google Sheets API"],
       transformations: [
