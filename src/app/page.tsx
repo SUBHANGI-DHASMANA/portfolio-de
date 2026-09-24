@@ -136,6 +136,7 @@ export default function Home() {
             <p className="terminal-line"><span className="text-secondary">guest@web:~$</span> cat contact_protocols.json</p>
             <div className="terminal-json">
               {`{`}
+              <div className="json-line"><span className="json-key">&quot;location&quot;</span>: <span className="json-val">&quot;Delhi, India&quot;</span>,</div>
               <div className="json-line"><span className="json-key">&quot;email&quot;</span>: <a href="mailto:subhangi.dhasmana@gmail.com" className="json-val hover-underline">&quot;subhangi.dhasmana@gmail.com&quot;</a>,</div>
               <div className="json-line"><span className="json-key">&quot;phone&quot;</span>: <a href="tel:+918287334826" className="json-val hover-underline">&quot;+91 8287334826&quot;</a>,</div>
               <div className="json-line"><span className="json-key">&quot;linkedin&quot;</span>: <a href="https://linkedin.com/in/subhangidhasmana" target="_blank" rel="noopener noreferrer" className="json-val hover-underline">&quot;linkedin.com/in/subhangidhasmana&quot;</a>,</div>

@@ -9,16 +9,21 @@ export default function About() {
       <div className="grid-2">
         <div className="about-narrative">
           <p className="about-p">
-            Hello! I am a Data Engineer who loves bridging the gap between raw data infrastructure and 
-            advanced artificial intelligence. With a strong academic background in Artificial Intelligence and Data Science, 
-            I build high-performance data streams, robust ETL/ELT pipelines, and agentic AI systems.
+            Hello! I am a Data Engineer with experience building scalable data platforms, LLM-based applications, 
+            and autonomous agent frameworks across GCP and Databricks. With an academic background in Artificial 
+            Intelligence and Data Science, I bridge raw data lakehouses with intelligent AI architectures.
           </p>
           <p className="about-p">
-            My experience spans building serverless Google Cloud Platform (GCP) infrastructures, migrating legacy automation workloads from GCE virtual machines to Cloud Run microservices, and implementing automated multi-source pipeline monitors with real-time Slack alerting. I have also designed inventory tracking metrics and BigQuery snapshot lifecycle management jobs to control data warehouse billing and storage.
+            My experience includes architecting Medallion Lakehouses with Change Data Capture (CDC) ingestion, 
+            incremental DBT modeling (Silver entity &amp; OBT), and Gold-layer Star Schemas orchestrated via Apache Airflow. 
+            On Google Cloud, I classified 2,000+ BigQuery tables into 4 lifecycle tiers to reduce storage costs by 10%, 
+            deployed multi-source Slack monitoring that slashed incident time-to-detect from hours to minutes, and engineered 
+            Cloud SQL-backed inventory alerting for 30+ critical SKUs.
           </p>
           <p className="about-p">
-            I approach problems through the lens of efficiency and impact: ensuring that data platforms 
-            remain reliable, workflows are automated, and AI services are scalable and cost-efficient.
+            In GenAI, I develop agentic Text-to-SQL systems using LangGraph, Gemini, and FAISS hybrid search processing 
+            1K+ queries/month at 90%+ accuracy, and build enterprise customer service chatbots on Databricks utilizing RAG, 
+            Unity Catalog, custom SQL UDF tool-calling, and MLflow trace logging.
           </p>
         </div>
 
@@ -26,33 +31,33 @@ export default function About() {
           <div className="glass-card focus-card">
             <div className="focus-header">
               <Database size={24} className="focus-icon text-primary" />
-              <h3 className="focus-title">Data Architectures</h3>
+              <h3 className="focus-title">Lakehouse Architecture</h3>
             </div>
-            <p className="focus-desc">Designing real-time clickstream processing, declarative lakeflow pipelines, and storage lifecycle workflows.</p>
+            <p className="focus-desc">Designing Medallion Lakehouses (Bronze-Silver-Gold), Delta Lake, DBT incremental models, CDC ingestion, and Star Schemas.</p>
           </div>
 
           <div className="glass-card focus-card">
             <div className="focus-header">
               <Brain size={24} className="focus-icon text-secondary" />
-              <h3 className="focus-title">Agentic AI</h3>
+              <h3 className="focus-title">Agentic AI &amp; RAG</h3>
             </div>
-            <p className="focus-desc">Implementing LangGraph pipelines, vector retrievers, and Text-to-SQL agents to translate natural language into queries.</p>
+            <p className="focus-desc">Building LangGraph autonomous agents, Databricks RAG, Vector Search, SQL UDF tool-calling, and Text-to-SQL systems.</p>
           </div>
 
           <div className="glass-card focus-card">
             <div className="focus-header">
               <Cloud size={24} className="focus-icon text-primary" />
-              <h3 className="focus-title">GCP Operations</h3>
+              <h3 className="focus-title">Cloud &amp; Warehousing</h3>
             </div>
-            <p className="focus-desc">Orchestrating Cloud Run, BigQuery, Pub/Sub, Vertex AI, and billing systems to run high-efficiency serverless code.</p>
+            <p className="focus-desc">Optimizing BigQuery 4-tier storage lifecycles, Cloud SQL, Cloud Run microservices, and Unity Catalog governance.</p>
           </div>
 
           <div className="glass-card focus-card">
             <div className="focus-header">
               <Terminal size={24} className="focus-icon text-secondary" />
-              <h3 className="focus-title">Automation & ETL</h3>
+              <h3 className="focus-title">Pipelines &amp; Automation</h3>
             </div>
-            <p className="focus-desc">Developing automated alerts, Slack integrations, cron scheduling, and data lineage pipelines.</p>
+            <p className="focus-desc">Orchestrating Apache Airflow DAGs, Pub/Sub streams, real-time Slack monitoring, and n8n automated workflows.</p>
           </div>
         </div>
       </div>
@@ -62,8 +67,8 @@ export default function About() {
         <div className="education-info">
           <div>
             <h4 className="education-degree">Bachelor of Technology (B.Tech.)</h4>
-            <p className="education-major">Major in Artificial Intelligence and Data Science | CGPA: 8.8</p>
-            <p className="education-university">Guru Gobind Singh Indraprastha University, Delhi</p>
+            <p className="education-major">Artificial Intelligence and Data Science | 2021 – 2025 | CGPA: 8.8</p>
+            <p className="education-university">Guru Gobind Singh Indraprastha University, Delhi, India</p>
           </div>
         </div>
       </div>

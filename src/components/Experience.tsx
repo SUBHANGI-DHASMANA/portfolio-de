@@ -15,61 +15,65 @@ type Job = {
 };
 
 export default function Experience() {
-  const [selectedJob, setSelectedJob] = useState("fitelo-ce");
+  const [selectedJob, setSelectedJob] = useState("fitelo");
 
   const jobs: Job[] = [
     {
-      id: "fitelo-ce",
+      id: "fitelo",
       company: "Fitelo",
-      location: "Gurugram",
-      role: "Data Engineering",
-      period: "Dec 2025 – Present",
-      inputs: ["BigQuery", "Google Cloud Run (GCR)", "GCP Billing API", "Google Compute Engine (GCE)", "Slack API", "Google Sheets API"],
+      location: "Gurugram, India",
+      role: "Data Engineer",
+      period: "May 2025 – Present",
+      inputs: [
+        "BigQuery",
+        "Apache Airflow",
+        "Google Cloud Run",
+        "GCP Pub/Sub",
+        "Google Cloud SQL",
+        "LangGraph",
+        "Gemini",
+        "FAISS Hybrid Search",
+        "n8n",
+        "GCP Billing API",
+        "Slack API"
+      ],
       transformations: [
-        "Classified massive warehouse tables into four distinct lifecycle tiers (Hot, Nearline, Cold, Archive) using historical usage metrics to optimize storage costs.",
-        "Executed automated database cleanups and point-in-time snapshots, integrating daily GCP billing reports to automatically flag and alert on spending anomalies.",
-        "Designed and deployed an automated multi-source monitoring ecosystem that scans pipeline health and triggers instant Slack alerts for BigQuery table update delays, GCR job failures, and Google Sheets data integrity errors.",
-        "Architected an inventory alerting system that monitors warehouse stock levels, categorizes SKU risk levels (OK, Watch, Critical, Out of Stock), and routes automated Slack notifications to streamline inventory replenishment.",
-        "Streamlined backend operations by migrating legacy server-based automation scripts from GCE virtual instances to serverless Google Cloud Run microservices."
+        "Classified 2,000+ BigQuery tables into 4 lifecycle tiers (Hot/Nearline/Cold/Archive), reducing storage costs by 10% through automated cleanups, snapshots, and daily GCP billing anomaly tracking.",
+        "Created monitoring system that sends Slack alerts for BigQuery table update delays, Sheets data integrity errors, and GCR job failures, reducing time-to-detect from hours to minutes.",
+        "Built Cloud SQL-backed inventory alerting for 30+ SKUs categorized by urgency (OK, Watch, Critical, Out of Stock).",
+        "Developed agentic Text-to-SQL system using LangGraph, Gemini, and FAISS hybrid search that processes 1K natural language queries/month at 90%+ accuracy.",
+        "Built batch and streaming pipelines with BigQuery, Cloud Run, Pub/Sub, Airflow, and n8n."
       ],
       outputs: [
-        "Minimized pipeline downtime via real-time Slack incident alert triggers.",
-        "Reduced warehouse operational overhead and storage costs through automated lifecycle management.",
-        "Improved stock replenishment efficiency by transitioning manually tracked sheets to automated stock alerts."
+        "Reduced warehouse storage costs by 10% through automated cleanups, snapshots, and lifecycle tiering.",
+        "Slashed incident time-to-detect from hours to minutes via real-time Slack alerting.",
+        "Streamlined stock replenishment across 30+ critical SKUs with automated urgency classification.",
+        "Processed 1K+ natural language queries/month at 90%+ accuracy for business analytics."
       ]
     },
     {
-      id: "fitelo-intern",
-      company: "Fitelo",
-      location: "Gurugram",
-      role: "Data Engineer Intern",
-      period: "May 2025 – Nov 2025",
-      inputs: ["LangGraph", "Gemini LLM", "FAISS Vector Store", "BigQuery", "Google Cloud Run", "Pub/Sub", "Cloud Scheduler"],
-      transformations: [
-        "Engineered an agentic Text-to-SQL system utilizing LangGraph state machines, Gemini models, and FAISS similarity retriever to convert natural language queries into optimized SQL.",
-        "Created optimized SQL compilations that simplified data retrieval and query complexity for the corporate sales pipeline.",
-        "Built and maintained batch and streaming data pipelines to automate data ingestion from multiple platform sources using GCP Pub/Sub, Cloud Run services, and Cloud Scheduler triggers."
-      ],
-      outputs: [
-        "Accelerated data retrieval times for the sales pipeline analytics team.",
-        "Eliminated manual scripting bottlenecks by building self-healing serverless streaming pipelines."
-      ]
-    },
-    {
-      id: "google-intern",
+      id: "google",
       company: "Google",
-      location: "Bangalore",
+      location: "Bangalore, India",
       role: "Customer Engineering Intern",
-      period: "June 2024 – Aug 2024",
-      inputs: ["Vertex AI", "Google AI API", "Next.js", "Serverless Functions", "Cloud Storage"],
+      period: "June 2024 – August 2024",
+      inputs: [
+        "Google AI API",
+        "Gemini",
+        "Vertex AI",
+        "Cloud Storage (GCS)",
+        "Next.js",
+        "Serverless Functions"
+      ],
       transformations: [
-        "Collaborated with the Google AI product team to build a Generative AI Marketing Video Production tool.",
-        "Designed the system flow allowing small businesses and organizations to automatically convert text inputs into completed marketing videos in 2-4 minutes.",
-        "Implemented a scalable, cost-efficient pay-per-use architecture model based on Rs.100 (~$1.20) per video runtime."
+        "Built GenAI marketing video production tool in collaboration with the Google AI team, allowing users to create marketing videos from text inputs within 2–4 minutes.",
+        "Explored the potential of Generative AI for innovative commercial solutions, automating text-to-storyboard and rendering pipelines.",
+        "Priced the tool on a pay-per-use model (approx. Rs. 100 per video) to keep it affordable for small businesses with limited marketing budgets."
       ],
       outputs: [
-        "Reduced production costs by up to 90% compared to professional video editing software.",
-        "Built infrastructure engineered to scale and support over 10,000+ active end-users effectively."
+        "Generated complete marketing videos from text prompts within 2–4 minutes.",
+        "Scalable pay-per-use architecture supporting 10,000+ users with minimal operational overhead.",
+        "Reduced marketing video production costs by up to 90% compared to traditional editing."
       ]
     }
   ];

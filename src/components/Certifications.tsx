@@ -17,34 +17,34 @@ type LearningTrack = {
 export default function Certifications() {
   const certifications: Certification[] = [
     {
-      title: "Google Cloud Fundamentals: Core Infrastructure",
-      issuer: "Google Cloud",
-      link: "https://www.coursera.org/account/accomplishments/records/google-cloud-fundamentals",
-      skillsCovered: ["Compute Engine (GCE)", "Cloud Storage (GCS)", "BigQuery Warehouse", "GCP VPC Networking", "IAM Security"]
+      title: "Data Build Tool (DBT) Fundamentals",
+      issuer: "DBT Labs",
+      link: "https://credentials.getdbt.com/f6a2a728-0922-457c-831c-11cedd7fe289#acc.lpDwUdx0",
+      skillsCovered: ["DBT Core", "Incremental Models", "One Big Table (OBT)", "Jinja & SQL", "Testing & Documentation", "Data Lineage"]
     },
     {
-      title: "Data Engineering for Beginners: Learn SQL, Python & Spark",
-      issuer: "Data Engineering Academy",
-      link: "https://www.udemy.com/certificate/data-engineering-for-beginners-sql-python-spark",
-      skillsCovered: ["Structured Query Language (SQL)", "Python Scripting", "Apache Spark Core", "PySpark DataFrames", "Data Transformation"]
+      title: "Google Cloud Fundamentals: Core Infrastructure",
+      issuer: "Google Cloud",
+      link: "https://coursera.org/share/f43560da234d38b2cff4795cff8a6e2c",
+      skillsCovered: ["Compute Engine (GCE)", "Cloud Storage (GCS)", "BigQuery Warehouse", "GCP VPC Networking", "IAM Security"]
     }
   ];
 
   const learnings: LearningTrack[] = [
     {
-      title: "Agentic Design Patterns (LangGraph)",
-      details: "Building stateful multi-agent systems, cycles, routers, and fallback loops to automate logical pathways.",
+      title: "Autonomous Agent Frameworks (LangGraph)",
+      details: "Building stateful multi-agent systems, cycles, routers, and SQL UDF tool-calling to automate complex query flows.",
+      status: "Production Deployed"
+    },
+    {
+      title: "Databricks Lakehouse & Incremental DBT",
+      details: "Architecting Medallion pipelines with Change Data Capture (CDC), Silver entity/OBT models, and Unity Catalog governance.",
       status: "Actively Implementing"
     },
     {
-      title: "Vector Search & Retrieval Mechanics",
-      details: "Configuring FAISS similarity indices, dense/sparse embeddings, and vectorless/hybrid search models.",
-      status: "Research & Design"
-    },
-    {
-      title: "GPU In-Memory Acceleration",
-      details: "Leveraging RAPIDS (cuDF/cuML) for running high-speed data frame operations directly on Nvidia GPUs.",
-      status: "Advanced Testing"
+      title: "Vector Search & Hybrid Retrieval Mechanics",
+      details: "Configuring Databricks Vector Search, FAISS indices, and hybrid dense/sparse search for document consolidation.",
+      status: "Production Deployed"
     }
   ];
 

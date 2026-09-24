@@ -4,7 +4,12 @@ import React, { useState, useEffect } from "react";
 import { GitHub, LinkedIn, Mail } from "./Icons";
 import PipelineAnimation from "./PipelineAnimation";
 
-const words = ["Data Engineer", "GCP Cloud Architect", "GenAI Systems Builder"];
+const words = [
+  "Data Engineer",
+  "Databricks & Lakehouse Architect",
+  "Autonomous Agent Systems",
+  "GCP Cloud Engineer"
+];
 
 export default function Intro() {
   const [text, setText] = useState("");
@@ -49,8 +54,8 @@ export default function Intro() {
           <span className="cursor"></span>
         </h2>
         <p className="intro-bio">
-          I design, engineer, and scale high-throughput data architectures and intelligent agentic workflows. 
-          Specialized in Google Cloud Platform (GCP), Apache Spark, Databricks, and building LLM pipeline infrastructures.
+          I build scalable data platforms, LLM-based applications, and autonomous agent frameworks across GCP and Databricks. 
+          Specialized in Medallion Architecture (Bronze-Silver-Gold), Text-to-SQL systems, and end-to-end data pipeline automation.
         </p>
 
         <div className="intro-socials">
