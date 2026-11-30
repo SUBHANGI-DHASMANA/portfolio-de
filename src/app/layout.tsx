@@ -27,7 +27,7 @@ export default function RootLayout({
   // Script to initialize theme on load and prevent screen flash
   const themeInitScript = `
     (function() {
-      const savedTheme = localStorage.getItem('theme') || 'dark';
+      const savedTheme = localStorage.getItem('theme') || 'light';
       document.documentElement.setAttribute('data-theme', savedTheme);
     })();
   `;
