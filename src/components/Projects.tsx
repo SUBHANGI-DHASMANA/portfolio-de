@@ -1,112 +1,64 @@
 import React from "react";
-import { GitHub, Spark } from "./Icons";
-
-type Project = {
-  title: string;
-  desc: string;
-  metric: string;
-  tags: string[];
-  github: string;
-  pipeline: string[]; // Steps in the data flow diagram
-  featured?: boolean;
-};
+import Link from "next/link";
+import { ArrowRight, BookOpen, GitHub, Spark } from "./Icons";
+import { projects } from "../data/projects";
 
 export default function Projects() {
-  const projects: Project[] = [
-    {
-      title: "CDC-Based Retail Data Pipeline with Agentic PostgreSQL and Databricks",
-      desc: "Ingested Change Data Capture (CDC) data from an Agentic PostgreSQL source into the Bronze schema on Databricks Lakehouse. Transformed data into Silver entity and One Big Table (OBT) tables using DBT incremental mode. Modeled a Gold-layer Star Schema with fact and dimension tables, orchestrating the full Bronze-Silver-Gold flow with Apache Airflow.",
-      metric: "Bronze-Silver-Gold Medallion Flow with Incremental DBT & Airflow",
-      tags: [
-        "Databricks",
-        "Delta Lake",
-        "DBT",
-        "Change Data Capture (CDC)",
-        "Agentic PostgreSQL",
-        "Metadata Pipeline",
-        "Apache Airflow",
-        "Star Schema"
-      ],
-      github: "https://github.com/SUBHANGI-DHASMANA/lakehouse-dbt",
-      pipeline: [
-        "Agentic PostgreSQL (CDC)",
-        "Databricks Bronze Lakehouse",
-        "DBT Incremental Silver (OBT)",
-        "Gold Star Schema (Fact/Dims)",
-        "Apache Airflow Orchestration"
-      ],
-      featured: true,
-    },
-    {
-      title: "AI Agent-Powered Customer Service Chatbot with Databricks RAG",
-      desc: "Built an autonomous Agentic AI chatbot on Databricks using Retrieval-Augmented Generation (RAG). Integrated Databricks-Qwen3-Next-80B-A3B-Instruct LLM, Vector Search, Delta Lake, and Unity Catalog to consolidate 500+ PDFs and CSVs into an enterprise knowledge base. Deployed as a Model Serving endpoint with chat UI, custom SQL UDFs for tool-calling, and MLflow for trace logging.",
-      metric: "500+ PDFs & CSVs Consolidated | Model Serving with MLflow Tracing",
-      tags: [
-        "Databricks",
-        "RAG",
-        "LLMs",
-        "Vector Search",
-        "Delta Lake",
-        "Unity Catalog",
-        "MLflow",
-        "AI Agent",
-        "SQL UDFs",
-        "Qwen3-Next-80B"
-      ],
-      github: "https://github.com/SUBHANGI-DHASMANA/customer-service-e2e-agentic-solution",
-      pipeline: [
-        "500+ PDFs & CSVs Ingest",
-        "Delta Lake & Unity Catalog",
-        "Databricks Vector Search",
-        "Qwen3 LLM + SQL Tool-Calling",
-        "Model Serving & MLflow Trace"
-      ],
-      featured: true,
-    },
-    {
-      title: "FinPulse: Retail Demand Intelligence & Markdown Optimizer",
-      desc: "Engineered an automated demand intelligence pipeline on Google Cloud to accelerate transaction data ingestion and SKU risk clustering. Integrated a Gemini LLM natural language interface to simulate markdown scenarios and optimize warehouse inventory scheduling.",
-      metric: "22x Processing Speedup",
-      tags: ["GCP", "NVIDIA RAPIDS (cuDF/cuML)", "BigQuery", "Scikit-Learn K-Means", "Gemini API"],
-      github: "https://github.com/SUBHANGI-DHASMANA/FinPulse",
-      pipeline: ["Transaction Data", "cuDF / RAPIDS Acceleration", "BigQuery Warehouse", "SKU Risk Clustering", "Gemini Interface"]
-    },
-    {
-      title: "Realtime ClickStream Lakehouse",
-      desc: "Engineered a Spark Declarative Pipeline (Lakeflow) on Databricks to process real-time clickstreams. Automated sessionization rules, applied data quality pipelines to remove bot traffic, and constructed gold delta tables for dynamic pricing models.",
-      metric: "100K+ Events/Min Raw Stream",
-      tags: ["Databricks Lakeflow", "Apache Spark", "Delta Lake", "Data Quality Rules", "Sessionization Engine"],
-      github: "https://github.com/SUBHANGI-DHASMANA/ClickStream-Lakehouse",
-      pipeline: ["Raw Click Event Stream", "Spark Stream Ingest", "Sessionization Rules", "Bot Filter (Quality Gate)", "Materialized Gold Tables"]
-    }
-  ];
-
   return (
     <section className="projects-section section" id="projects">
       <h2 className="section-title">04. Engineering Projects</h2>
 
       <div className="projects-grid">
         {projects.map((project, index) => (
-          <div key={index} className={`glass-card project-card ${project.featured ? "featured-card" : ""}`}>
+          <div
+            key={project.slug ?? index}
+            className={`glass-card project-card ${project.featured ? "featured-card" : ""}`}
+          >
             <div className="project-header">
               <div className="project-title-box">
                 <Spark className="project-spark-icon" size={20} />
                 <div>
-                  {project.featured && (
-                    <span className="featured-badge mono-text">★ FEATURED PROJECT</span>
+                  <div className="project-badges-row">
+                    {project.featured && (
+                      <span className="featured-badge mono-text">★ FEATURED PROJECT</span>
+                    )}
+                    {project.domain && (
+                      <span className="domain-badge mono-text">{project.domain}</span>
+                    )}
+                  </div>
+                  {project.slug ? (
+                    <Link href={`/projects/${project.slug}`} className="project-title-link">
+                      <h3 className="project-title">{project.title}</h3>
+                    </Link>
+                  ) : (
+                    <h3 className="project-title">{project.title}</h3>
                   )}
-                  <h3 className="project-title">{project.title}</h3>
                 </div>
               </div>
-              <a 
-                href={project.github} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="project-link" 
-                aria-label="GitHub Repository"
-              >
-                <GitHub size={20} />
-              </a>
+
+              <div className="project-actions">
+                {project.slug && (
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="case-study-btn mono-text"
+                  >
+                    <BookOpen size={15} />
+                    <span>Case Study</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link"
+                    aria-label="GitHub Repository"
+                  >
+                    <GitHub size={20} />
+                  </a>
+                )}
+              </div>
             </div>
 
             <div className="project-metric-banner mono-text">
@@ -134,10 +86,24 @@ export default function Projects() {
               </div>
             </div>
 
-            <div className="project-tags">
-              {project.tags.map((tag, tagIdx) => (
-                <span key={tagIdx} className="project-tag-chip">{tag}</span>
-              ))}
+            <div className="project-footer-row">
+              <div className="project-tags">
+                {project.tags.map((tag, tagIdx) => (
+                  <span key={tagIdx} className="project-tag-chip">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {project.slug && (
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="read-more-inline mono-text"
+                >
+                  <span>Read Architecture Deep Dive</span>
+                  <ArrowRight size={15} />
+                </Link>
+              )}
             </div>
           </div>
         ))}
@@ -167,6 +133,13 @@ export default function Projects() {
           border-color: var(--primary);
         }
 
+        .project-badges-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin-bottom: 0.45rem;
+        }
+
         .featured-badge {
           display: inline-block;
           font-size: 0.7rem;
@@ -175,8 +148,19 @@ export default function Projects() {
           border: 1px solid rgba(var(--primary-rgb), 0.3);
           padding: 0.2rem 0.55rem;
           border-radius: 4px;
-          margin-bottom: 0.4rem;
           letter-spacing: 0.06em;
+          font-weight: 600;
+        }
+
+        .domain-badge {
+          display: inline-block;
+          font-size: 0.7rem;
+          color: var(--secondary);
+          background: rgba(var(--secondary-rgb), 0.12);
+          border: 1px solid rgba(var(--secondary-rgb), 0.3);
+          padding: 0.2rem 0.55rem;
+          border-radius: 4px;
+          letter-spacing: 0.04em;
           font-weight: 600;
         }
 
@@ -184,18 +168,25 @@ export default function Projects() {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
-          gap: 1.5rem;
+          flex-wrap: wrap;
+          gap: 1.25rem;
         }
 
         .project-title-box {
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           gap: 0.75rem;
+          flex: 1 1 320px;
         }
 
         .project-spark-icon {
           color: var(--primary);
           flex-shrink: 0;
+          margin-top: 0.25rem;
+        }
+
+        .project-title-link:hover .project-title {
+          color: var(--primary);
         }
 
         .project-title {
@@ -203,6 +194,34 @@ export default function Projects() {
           font-weight: 700;
           line-height: 1.3;
           color: var(--foreground);
+          transition: color 0.2s ease;
+        }
+
+        .project-actions {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          flex-shrink: 0;
+        }
+
+        .case-study-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.45rem 0.85rem;
+          border-radius: 6px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          color: var(--primary);
+          background: rgba(var(--primary-rgb), 0.1);
+          border: 1px solid rgba(var(--primary-rgb), 0.3);
+          transition: all 0.2s ease;
+        }
+
+        .case-study-btn:hover {
+          background: var(--primary);
+          color: #0b0f19;
+          box-shadow: 0 0 14px rgba(var(--primary-rgb), 0.35);
         }
 
         .project-link {
@@ -228,6 +247,8 @@ export default function Projects() {
           display: flex;
           align-items: center;
           justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 0.5rem;
           padding: 0.6rem 1rem;
           background: rgba(var(--primary-rgb), 0.06);
           border: 1px solid rgba(var(--primary-rgb), 0.15);
@@ -255,6 +276,10 @@ export default function Projects() {
           border: 1px solid var(--border);
           border-radius: 8px;
           padding: 1.25rem;
+        }
+
+        :global([data-theme="light"]) .project-pipeline-flow {
+          background: rgba(15, 23, 42, 0.03);
         }
 
         .flow-title {
@@ -292,12 +317,17 @@ export default function Projects() {
           color: var(--foreground);
         }
 
+        :global([data-theme="light"]) .flow-node {
+          background: rgba(255, 255, 255, 0.75);
+        }
+
         .node-dot {
           width: 6px;
           height: 6px;
           border-radius: 50%;
           background: var(--primary);
           box-shadow: 0 0 6px var(--primary);
+          flex-shrink: 0;
         }
 
         .flow-arrow {
@@ -316,11 +346,25 @@ export default function Projects() {
           }
         }
 
+        .project-footer-row {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          margin-top: 0.25rem;
+        }
+
+        @media (min-width: 768px) {
+          .project-footer-row {
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+          }
+        }
+
         .project-tags {
           display: flex;
           flex-wrap: wrap;
           gap: 0.5rem;
-          margin-top: 0.5rem;
         }
 
         .project-tag-chip {
@@ -331,6 +375,22 @@ export default function Projects() {
           background: rgba(255, 255, 255, 0.02);
           border: 1px solid var(--border);
           color: var(--foreground-secondary);
+        }
+
+        .read-more-inline {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          font-size: 0.85rem;
+          font-weight: 600;
+          color: var(--primary);
+          flex-shrink: 0;
+          transition: gap 0.2s ease, opacity 0.2s ease;
+        }
+
+        .read-more-inline:hover {
+          gap: 0.65rem;
+          text-decoration: underline;
         }
       `}</style>
     </section>
