@@ -272,18 +272,14 @@ export default function Projects() {
         }
 
         .project-pipeline-flow {
-          background: rgba(0, 0, 0, 0.2);
+          background: var(--surface-subtle);
           border: 1px solid var(--border);
-          border-radius: 8px;
+          border-radius: 10px;
           padding: 1.25rem;
         }
 
-        :global([data-theme="light"]) .project-pipeline-flow {
-          background: rgba(15, 23, 42, 0.03);
-        }
-
         .flow-title {
-          font-size: 0.75rem;
+          font-size: 0.78rem;
           color: var(--foreground-secondary);
           margin-bottom: 0.75rem;
           letter-spacing: 0.05em;
@@ -308,17 +304,13 @@ export default function Projects() {
           display: flex;
           align-items: center;
           gap: 0.5rem;
-          background: rgba(255, 255, 255, 0.03);
+          background: var(--card-bg);
           border: 1px solid var(--border);
-          padding: 0.4rem 0.75rem;
-          border-radius: 4px;
+          padding: 0.42rem 0.8rem;
+          border-radius: 6px;
           font-size: 0.85rem;
           font-family: var(--font-mono);
           color: var(--foreground);
-        }
-
-        :global([data-theme="light"]) .flow-node {
-          background: rgba(255, 255, 255, 0.75);
         }
 
         .node-dot {
@@ -349,7 +341,7 @@ export default function Projects() {
         .project-footer-row {
           display: flex;
           flex-direction: column;
-          gap: 1rem;
+          gap: 1.15rem;
           margin-top: 0.25rem;
         }
 
@@ -364,24 +356,31 @@ export default function Projects() {
         .project-tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.55rem;
         }
 
         .project-tag-chip {
-          font-size: 0.8rem;
-          font-family: var(--font-mono);
-          padding: 0.25rem 0.6rem;
-          border-radius: 4px;
-          background: rgba(255, 255, 255, 0.02);
-          border: 1px solid var(--border);
-          color: var(--foreground-secondary);
+          font-size: 0.82rem;
+          font-weight: 500;
+          font-family: var(--font-sans);
+          padding: 0.35rem 0.8rem;
+          border-radius: 9999px;
+          background: var(--tag-bg);
+          border: 1px solid var(--tag-border);
+          color: var(--tag-text);
+          letter-spacing: 0.01em;
+          transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .project-tag-chip:hover {
+          border-color: var(--border-hover);
         }
 
         .read-more-inline {
           display: inline-flex;
           align-items: center;
           gap: 0.4rem;
-          font-size: 0.85rem;
+          font-size: 0.88rem;
           font-weight: 600;
           color: var(--primary);
           flex-shrink: 0;

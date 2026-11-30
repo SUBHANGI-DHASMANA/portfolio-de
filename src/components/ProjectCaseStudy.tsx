@@ -41,10 +41,41 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   const caseStudy = project.caseStudy;
   const [lightboxMedia, setLightboxMedia] = useState<CaseStudyMedia | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("overview");
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    const sectionIds = [
+      "overview",
+      "control-layer",
+      "orchestration",
+      "bronze",
+      "silver",
+      "gold",
+      "engineering-issues",
+    ];
+
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        setReadProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
+      }
+
+      const scrollPos = window.scrollY + 140;
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && scrollPos >= el.offsetTop) {
+          setActiveSection(sectionIds[i]);
+          break;
+        }
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -62,17 +93,25 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
   }
 
   const tocSections = [
-    { id: "overview", label: "01. Overview" },
+    { id: "overview", label: "01. Overview & Dataset" },
     { id: "control-layer", label: "02. Control Layer" },
     { id: "orchestration", label: "03. Orchestration" },
-    { id: "bronze", label: "04. Bronze" },
+    { id: "bronze", label: "04. Bronze Ingestion" },
     { id: "silver", label: "05. Silver Hybrid" },
-    { id: "gold", label: "06. Gold & BI" },
+    { id: "gold", label: "06. Gold & Direct Lake" },
     { id: "engineering-issues", label: "07. Issues Solved" },
   ];
 
   return (
     <div className="case-study-shell">
+      {/* Reading Progress Indicator */}
+      <div className="read-progress-track" aria-hidden="true">
+        <div
+          className="read-progress-bar"
+          style={{ width: `${readProgress}%` }}
+        />
+      </div>
+
       {/* Top Navigation */}
       <header className={`cs-header ${isScrolled ? "scrolled" : ""}`}>
         <div className="cs-nav-container">
@@ -82,7 +121,7 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
               <span className="logo-dot">_</span>
             </Link>
             <span className="nav-sep mono-text">/</span>
-            <Link href="/#projects" className="back-link mono-text">
+            <Link href="/#projects" className="back-link">
               <ArrowLeft size={15} />
               <span>All Projects</span>
             </Link>
@@ -96,11 +135,11 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
       <ThemeToggle />
 
-      <article className="cs-article">
-        {/* Hero Header */}
+      <div className="cs-page-wrap">
+        {/* Hero Header (Full editorial width) */}
         <header className="cs-hero">
-          <div className="cs-meta-pills mono-text">
-            <span className="pill pill-primary">
+          <div className="cs-meta-pills">
+            <span className="pill pill-primary mono-text">
               <BookOpen size={13} />
               CASE STUDY
             </span>
@@ -110,24 +149,6 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
           <h1 className="cs-title">{project.title}</h1>
           <p className="cs-subtitle">{caseStudy.subtitle}</p>
-
-          {/* End-to-End Lineage Strip */}
-          <div className="cs-lineage-box">
-            <div className="lineage-label mono-text">&gt; architecture_lineage:</div>
-            <div className="lineage-flow">
-              {project.pipeline.map((step, idx) => (
-                <React.Fragment key={step}>
-                  <div className="lineage-node mono-text">
-                    <span className="node-dot" />
-                    <span>{step}</span>
-                  </div>
-                  {idx < project.pipeline.length - 1 && (
-                    <span className="lineage-arrow">➔</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
 
           {/* Environment Specs Grid */}
           <div className="cs-env-grid">
@@ -156,24 +177,67 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             </div>
           </div>
 
+          {/* End-to-End Lineage Strip */}
+          <div className="cs-lineage-box">
+            <div className="lineage-label mono-text">&gt; architecture_lineage:</div>
+            <div className="lineage-flow">
+              {project.pipeline.map((step, idx) => (
+                <React.Fragment key={step}>
+                  <div className="lineage-node mono-text">
+                    <span className="node-dot" />
+                    <span>{step}</span>
+                  </div>
+                  {idx < project.pipeline.length - 1 && (
+                    <span className="lineage-arrow">➔</span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+
           {/* Tech Stack Tags */}
           <div className="cs-tags">
             {project.tags.map((tag) => (
-              <span key={tag} className="tag-chip mono-text">
+              <span key={tag} className="tag-chip">
                 {tag}
               </span>
             ))}
           </div>
 
-          {/* Sticky / Horizontal Section Jump Bar */}
-          <nav className="cs-toc" aria-label="Case study sections">
+          {/* Mobile / Tablet Section Jump Bar */}
+          <nav className="cs-toc-mobile" aria-label="Case study sections">
             {tocSections.map((sec) => (
-              <a key={sec.id} href={`#${sec.id}`} className="toc-link mono-text">
+              <a
+                key={sec.id}
+                href={`#${sec.id}`}
+                className={`toc-link ${activeSection === sec.id ? "active" : ""}`}
+              >
                 {sec.label}
               </a>
             ))}
           </nav>
         </header>
+
+        {/* Two-column editorial body */}
+        <div className="cs-layout">
+          <aside className="cs-sidebar" aria-label="Table of contents">
+            <div className="sidebar-sticky">
+              <div className="sidebar-title mono-text">ON THIS PAGE</div>
+              <nav className="sidebar-nav">
+                {tocSections.map((sec) => (
+                  <a
+                    key={sec.id}
+                    href={`#${sec.id}`}
+                    className={`sidebar-link ${activeSection === sec.id ? "active" : ""}`}
+                  >
+                    {sec.label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </aside>
+
+          <article className="cs-article">
 
         {/* 01. Overview & Dataset */}
         <section id="overview" className="cs-section">
@@ -567,7 +631,9 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
             </Link>
           </div>
         </footer>
-      </article>
+          </article>
+        </div>
+      </div>
 
       {/* Fullscreen Image Lightbox */}
       {lightboxMedia && (
@@ -611,6 +677,23 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           padding-bottom: 5rem;
         }
 
+        .read-progress-track {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 3px;
+          background: transparent;
+          z-index: 120;
+          pointer-events: none;
+        }
+
+        .read-progress-bar {
+          height: 100%;
+          background: linear-gradient(90deg, var(--primary), var(--secondary));
+          transition: width 0.1s linear;
+        }
+
         .cs-header {
           position: fixed;
           top: 0;
@@ -621,24 +704,24 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           align-items: center;
           z-index: 50;
           border-bottom: 1px solid transparent;
-          transition: all 0.3s ease;
+          transition: all 0.25s ease;
         }
 
         .cs-header.scrolled {
-          height: 68px;
-          background: rgba(11, 15, 25, 0.8);
-          backdrop-filter: blur(12px);
-          -webkit-backdrop-filter: blur(12px);
+          height: 66px;
+          background: rgba(10, 15, 28, 0.88);
+          backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
           border-bottom: 1px solid var(--border);
         }
 
         :global([data-theme="light"]) .cs-header.scrolled {
-          background: rgba(248, 250, 252, 0.85);
+          background: rgba(248, 250, 252, 0.92);
         }
 
         .cs-nav-container {
           width: 100%;
-          max-width: 1100px;
+          max-width: 1120px;
           margin: 0 auto;
           padding: 0 5rem 0 1.5rem;
           display: flex;
@@ -675,11 +758,12 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         .back-link {
           display: inline-flex;
           align-items: center;
-          gap: 0.4rem;
-          font-size: 0.85rem;
-          color: var(--foreground-secondary);
-          padding: 0.35rem 0.7rem;
-          border-radius: 6px;
+          gap: 0.45rem;
+          font-size: 0.88rem;
+          font-weight: 500;
+          color: var(--foreground);
+          padding: 0.4rem 0.85rem;
+          border-radius: 9999px;
           border: 1px solid var(--border);
           background: var(--card-bg);
           transition: all 0.2s ease;
@@ -692,12 +776,13 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
         .nav-badge {
           display: none;
-          font-size: 0.75rem;
+          font-size: 0.78rem;
+          font-weight: 600;
           color: var(--primary);
-          padding: 0.25rem 0.65rem;
-          border-radius: 4px;
-          background: rgba(var(--primary-rgb), 0.1);
-          border: 1px solid rgba(var(--primary-rgb), 0.25);
+          padding: 0.3rem 0.75rem;
+          border-radius: 9999px;
+          background: rgba(var(--primary-rgb), 0.12);
+          border: 1px solid rgba(var(--primary-rgb), 0.28);
         }
 
         @media (min-width: 640px) {
@@ -706,75 +791,123 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           }
         }
 
-        .cs-article {
-          max-width: 980px;
+        .cs-page-wrap {
+          max-width: 1120px;
           margin: 0 auto;
-          padding: 7.5rem 1.5rem 2rem;
+          padding: 7.25rem 1.5rem 2rem;
         }
 
         .cs-hero {
           display: flex;
           flex-direction: column;
           gap: 1.5rem;
-          margin-bottom: 3.5rem;
+          padding-bottom: 2.5rem;
+          margin-bottom: 2.75rem;
+          border-bottom: 1px solid var(--border);
         }
 
         .cs-meta-pills {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.6rem;
+          align-items: center;
+          gap: 0.65rem;
         }
 
         .pill {
           display: inline-flex;
           align-items: center;
           gap: 0.4rem;
-          font-size: 0.75rem;
+          font-size: 0.78rem;
           font-weight: 600;
-          padding: 0.3rem 0.7rem;
-          border-radius: 4px;
-          letter-spacing: 0.04em;
+          padding: 0.32rem 0.75rem;
+          border-radius: 9999px;
+          letter-spacing: 0.03em;
         }
 
         .pill-primary {
           color: var(--primary);
           background: rgba(var(--primary-rgb), 0.12);
-          border: 1px solid rgba(var(--primary-rgb), 0.3);
+          border: 1px solid rgba(var(--primary-rgb), 0.32);
         }
 
         .pill-secondary {
           color: var(--secondary);
           background: rgba(var(--secondary-rgb), 0.12);
-          border: 1px solid rgba(var(--secondary-rgb), 0.3);
+          border: 1px solid rgba(var(--secondary-rgb), 0.32);
         }
 
         .pill-muted {
-          color: var(--foreground-secondary);
-          background: var(--card-bg);
-          border: 1px solid var(--border);
+          color: var(--tag-text);
+          background: var(--tag-bg);
+          border: 1px solid var(--tag-border);
         }
 
         .cs-title {
-          font-size: clamp(2rem, 4.2vw, 3rem);
-          line-height: 1.18;
+          font-size: clamp(2rem, 4vw, 2.85rem);
+          line-height: 1.2;
           color: var(--foreground);
+          max-width: 900px;
         }
 
         .cs-subtitle {
           font-size: 1.15rem;
-          line-height: 1.7;
+          line-height: 1.75;
+          color: var(--foreground-secondary);
+          max-width: 820px;
+        }
+
+        .cs-env-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+          .cs-env-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (min-width: 1024px) {
+          .cs-env-grid {
+            grid-template-columns: repeat(4, 1fr);
+          }
+        }
+
+        .env-card {
+          padding: 1rem 1.15rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
+        }
+
+        .env-card:hover {
+          transform: none;
+        }
+
+        .env-label {
+          font-size: 0.72rem;
+          color: var(--primary);
+          letter-spacing: 0.06em;
+          font-weight: 700;
+        }
+
+        .env-val {
+          font-size: 0.88rem;
+          color: var(--foreground);
+          word-break: break-word;
+          line-height: 1.5;
+        }
+
+        .env-sub {
           color: var(--foreground-secondary);
         }
 
         .cs-lineage-box {
-          background: rgba(0, 0, 0, 0.2);
+          background: var(--surface-subtle);
           border: 1px solid var(--border);
           border-radius: 10px;
-          padding: 1.15rem 1.25rem;
-        }
-
-        :global([data-theme="light"]) .cs-lineage-box {
-          background: rgba(15, 23, 42, 0.03);
+          padding: 1.1rem 1.25rem;
         }
 
         .lineage-label {
@@ -794,8 +927,8 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
-          padding: 0.35rem 0.7rem;
-          border-radius: 4px;
+          padding: 0.38rem 0.75rem;
+          border-radius: 6px;
           font-size: 0.8rem;
           background: var(--card-bg);
           border: 1px solid var(--border);
@@ -815,131 +948,174 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           font-size: 0.8rem;
         }
 
-        .cs-env-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 1rem;
-        }
-
-        @media (min-width: 640px) {
-          .cs-env-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-
-        .env-card {
-          padding: 1rem 1.25rem;
-          display: flex;
-          flex-direction: column;
-          gap: 0.35rem;
-        }
-
-        .env-card:hover {
-          transform: none;
-        }
-
-        .env-label {
-          font-size: 0.7rem;
-          color: var(--primary);
-          letter-spacing: 0.06em;
-          font-weight: 600;
-        }
-
-        .env-val {
-          font-size: 0.9rem;
-          color: var(--foreground);
-          word-break: break-word;
-        }
-
-        .env-sub {
-          color: var(--foreground-secondary);
-        }
-
         .cs-tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
+          gap: 0.55rem;
         }
 
         .tag-chip {
-          font-size: 0.78rem;
-          padding: 0.25rem 0.65rem;
-          border-radius: 4px;
-          background: var(--card-bg);
-          border: 1px solid var(--border);
-          color: var(--foreground-secondary);
+          font-size: 0.82rem;
+          font-weight: 500;
+          padding: 0.35rem 0.82rem;
+          border-radius: 9999px;
+          background: var(--tag-bg);
+          border: 1px solid var(--tag-border);
+          color: var(--tag-text);
+          letter-spacing: 0.01em;
         }
 
-        .cs-toc {
+        .cs-toc-mobile {
           display: flex;
           flex-wrap: wrap;
           gap: 0.5rem;
-          padding-top: 0.75rem;
-          border-top: 1px solid var(--border);
+          padding-top: 0.5rem;
+        }
+
+        @media (min-width: 1024px) {
+          .cs-toc-mobile {
+            display: none;
+          }
         }
 
         .toc-link {
-          font-size: 0.78rem;
-          color: var(--foreground-secondary);
-          padding: 0.35rem 0.65rem;
-          border-radius: 6px;
-          border: 1px solid var(--border);
-          background: var(--card-bg);
+          font-size: 0.82rem;
+          font-weight: 500;
+          color: var(--tag-text);
+          padding: 0.38rem 0.75rem;
+          border-radius: 9999px;
+          border: 1px solid var(--tag-border);
+          background: var(--tag-bg);
           transition: all 0.2s ease;
         }
 
-        .toc-link:hover {
+        .toc-link:hover,
+        .toc-link.active {
           color: var(--primary);
           border-color: var(--border-hover);
         }
 
+        .cs-layout {
+          display: block;
+        }
+
+        @media (min-width: 1024px) {
+          .cs-layout {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 3rem;
+            align-items: start;
+          }
+        }
+
+        .cs-sidebar {
+          display: none;
+        }
+
+        @media (min-width: 1024px) {
+          .cs-sidebar {
+            display: block;
+            position: sticky;
+            top: 96px;
+          }
+        }
+
+        .sidebar-sticky {
+          padding: 1rem 0;
+          border-left: 2px solid var(--border);
+        }
+
+        .sidebar-title {
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          color: var(--foreground-secondary);
+          padding: 0 0 0.75rem 1rem;
+        }
+
+        .sidebar-nav {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+        }
+
+        .sidebar-link {
+          display: block;
+          font-size: 0.88rem;
+          font-weight: 500;
+          color: var(--foreground-secondary);
+          padding: 0.45rem 0.75rem 0.45rem 1rem;
+          margin-left: -2px;
+          border-left: 2px solid transparent;
+          transition: all 0.2s ease;
+          line-height: 1.4;
+        }
+
+        .sidebar-link:hover {
+          color: var(--foreground);
+        }
+
+        .sidebar-link.active {
+          color: var(--primary);
+          border-left-color: var(--primary);
+          font-weight: 600;
+          background: rgba(var(--primary-rgb), 0.06);
+        }
+
+        .cs-article {
+          max-width: 780px;
+          width: 100%;
+        }
+
         .cs-section {
           margin-bottom: 4rem;
-          scroll-margin-top: 90px;
+          scroll-margin-top: 94px;
         }
 
         .cs-section-heading {
-          font-size: 1.6rem;
+          font-size: 1.65rem;
           margin-bottom: 1.25rem;
           color: var(--foreground);
           padding-bottom: 0.65rem;
           border-bottom: 1px solid var(--border);
+          line-height: 1.3;
         }
 
         .heading-num {
           color: var(--primary);
-          margin-right: 0.35rem;
+          margin-right: 0.4rem;
         }
 
         .cs-lead {
-          font-size: 1.05rem;
+          font-size: 1.0625rem;
           color: var(--foreground-secondary);
-          line-height: 1.75;
-          margin-bottom: 1.5rem;
+          line-height: 1.8;
+          margin-bottom: 1.6rem;
         }
 
         .cs-prose p {
-          font-size: 1.05rem;
+          font-size: 1.0625rem;
           color: var(--foreground-secondary);
-          line-height: 1.8;
-          margin-bottom: 1.15rem;
+          line-height: 1.82;
+          margin-bottom: 1.25rem;
         }
 
-        .inline-code {
+        :global(.inline-code) {
           font-family: var(--font-mono);
-          font-size: 0.88em;
-          padding: 0.15rem 0.45rem;
-          border-radius: 4px;
-          background: rgba(var(--primary-rgb), 0.1);
-          border: 1px solid rgba(var(--primary-rgb), 0.2);
-          color: var(--primary);
+          font-size: 0.86em;
+          padding: 0.14rem 0.42rem;
+          border-radius: 5px;
+          background: var(--code-bg);
+          border: 1px solid var(--code-border);
+          color: var(--code-text);
+          font-weight: 500;
         }
 
         .dataset-callout {
-          margin-top: 1.25rem;
+          margin-top: 1.5rem;
           display: flex;
           flex-direction: column;
-          gap: 0.65rem;
+          gap: 0.7rem;
         }
 
         .dataset-callout:hover,
@@ -964,14 +1140,14 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
         .callout-title,
         .card-head h3 {
-          font-size: 1.1rem;
+          font-size: 1.12rem;
           color: var(--foreground);
         }
 
         .callout-body {
-          font-size: 0.96rem;
+          font-size: 0.98rem;
           color: var(--foreground-secondary);
-          line-height: 1.65;
+          line-height: 1.7;
         }
 
         .text-primary {
@@ -1011,18 +1187,19 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .spec-badge {
-          font-size: 0.72rem;
-          padding: 0.2rem 0.55rem;
-          border-radius: 4px;
+          font-size: 0.74rem;
+          font-weight: 600;
+          padding: 0.25rem 0.6rem;
+          border-radius: 9999px;
           background: rgba(var(--secondary-rgb), 0.12);
-          border: 1px solid rgba(var(--secondary-rgb), 0.3);
+          border: 1px solid rgba(var(--secondary-rgb), 0.32);
           color: var(--secondary);
         }
 
         .spec-purpose {
-          font-size: 0.96rem;
+          font-size: 1rem;
           color: var(--foreground-secondary);
-          line-height: 1.6;
+          line-height: 1.7;
         }
 
         .schema-table-wrap {
@@ -1035,25 +1212,21 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         .schema-table {
           width: 100%;
           border-collapse: collapse;
-          font-size: 0.9rem;
+          font-size: 0.94rem;
         }
 
         .schema-table th,
         .schema-table td {
           text-align: left;
-          padding: 0.75rem 1rem;
+          padding: 0.85rem 1rem;
           border-bottom: 1px solid var(--border);
         }
 
         .schema-table th {
-          font-size: 0.75rem;
+          font-size: 0.76rem;
           letter-spacing: 0.05em;
-          color: var(--foreground-secondary);
-          background: rgba(0, 0, 0, 0.15);
-        }
-
-        :global([data-theme="light"]) .schema-table th {
-          background: rgba(15, 23, 42, 0.04);
+          color: var(--foreground);
+          background: var(--surface-subtle);
         }
 
         .schema-table tr:last-child td {
@@ -1062,7 +1235,7 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
         .schema-table td {
           color: var(--foreground-secondary);
-          line-height: 1.5;
+          line-height: 1.6;
         }
 
         .col-name {
@@ -1085,12 +1258,6 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           cursor: zoom-in;
         }
 
-        .media-img {
-          display: block;
-          width: 100%;
-          height: auto;
-        }
-
         .zoom-hint {
           position: absolute;
           bottom: 0.75rem;
@@ -1099,18 +1266,18 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           align-items: center;
           gap: 0.4rem;
           font-size: 0.75rem;
-          padding: 0.35rem 0.65rem;
+          padding: 0.35rem 0.7rem;
           border-radius: 6px;
-          background: rgba(11, 15, 25, 0.85);
-          color: #f3f4f6;
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          background: rgba(10, 15, 28, 0.88);
+          color: #f8fafc;
+          border: 1px solid rgba(255, 255, 255, 0.2);
           backdrop-filter: blur(6px);
         }
 
         .media-caption {
-          margin-top: 0.85rem;
-          font-size: 0.9rem;
-          line-height: 1.6;
+          margin-top: 0.9rem;
+          font-size: 0.94rem;
+          line-height: 1.65;
           color: var(--foreground-secondary);
         }
 
@@ -1121,7 +1288,7 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .step-card {
-          padding: 1.15rem 1.25rem;
+          padding: 1.2rem 1.35rem;
         }
 
         .step-top {
@@ -1130,27 +1297,28 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           justify-content: space-between;
           align-items: center;
           gap: 0.5rem;
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.55rem;
         }
 
         .step-title {
-          font-size: 0.98rem;
+          font-size: 1rem;
           color: var(--foreground);
         }
 
         .step-type {
-          font-size: 0.75rem;
+          font-size: 0.76rem;
+          font-weight: 600;
           color: var(--primary);
-          padding: 0.2rem 0.5rem;
-          border-radius: 4px;
+          padding: 0.22rem 0.6rem;
+          border-radius: 9999px;
           background: rgba(var(--primary-rgb), 0.1);
-          border: 1px solid rgba(var(--primary-rgb), 0.2);
+          border: 1px solid rgba(var(--primary-rgb), 0.24);
         }
 
         .step-detail {
-          font-size: 0.95rem;
+          font-size: 0.98rem;
           color: var(--foreground-secondary);
-          line-height: 1.6;
+          line-height: 1.68;
         }
 
         .bronze-grid {
@@ -1161,50 +1329,51 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           list-style: none;
           display: flex;
           flex-direction: column;
-          gap: 0.85rem;
+          gap: 0.9rem;
           margin-top: 0.75rem;
         }
 
         .bullet-list li {
           display: flex;
           align-items: flex-start;
-          gap: 0.65rem;
-          font-size: 0.95rem;
+          gap: 0.7rem;
+          font-size: 0.98rem;
           color: var(--foreground-secondary);
-          line-height: 1.6;
+          line-height: 1.68;
         }
 
         .bullet-icon {
           color: var(--primary);
           flex-shrink: 0;
-          margin-top: 0.25rem;
+          margin-top: 0.3rem;
         }
 
         .tech-cols-list {
           display: flex;
           flex-direction: column;
-          gap: 0.85rem;
+          gap: 0.9rem;
           margin-top: 0.75rem;
         }
 
         .tech-col-item p {
-          font-size: 0.9rem;
+          font-size: 0.94rem;
           color: var(--foreground-secondary);
-          margin-top: 0.25rem;
+          margin-top: 0.3rem;
+          line-height: 1.6;
         }
 
         .cdf-banner {
           margin-top: 1.25rem;
-          padding: 0.75rem 1rem;
-          border-radius: 6px;
-          font-size: 0.85rem;
-          background: rgba(16, 185, 129, 0.08);
-          border: 1px solid rgba(16, 185, 129, 0.25);
+          padding: 0.8rem 1rem;
+          border-radius: 8px;
+          font-size: 0.86rem;
+          background: rgba(16, 185, 129, 0.1);
+          border: 1px solid rgba(16, 185, 129, 0.3);
           color: var(--accent);
         }
 
         .sub-heading {
-          font-size: 1.15rem;
+          font-size: 1.18rem;
           color: var(--foreground);
         }
 
@@ -1215,23 +1384,31 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .action-badge {
-          font-size: 0.72rem;
-          padding: 0.2rem 0.55rem;
-          border-radius: 4px;
+          font-size: 0.74rem;
+          padding: 0.22rem 0.6rem;
+          border-radius: 9999px;
           font-weight: 600;
           white-space: nowrap;
         }
 
         .action-drop {
           background: rgba(245, 158, 11, 0.14);
-          color: #f59e0b;
+          color: #fbbf24;
           border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        :global([data-theme="light"]) .action-drop {
+          color: #b45309;
         }
 
         .action-fail {
           background: rgba(239, 68, 68, 0.14);
-          color: #ef4444;
+          color: #f87171;
           border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        :global([data-theme="light"]) .action-fail {
+          color: #b91c1c;
         }
 
         .scd2-meta-row {
@@ -1248,7 +1425,8 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
 
         .meta-mini-label {
           display: block;
-          font-size: 0.72rem;
+          font-size: 0.74rem;
+          font-weight: 600;
           color: var(--foreground-secondary);
           margin-bottom: 0.45rem;
           letter-spacing: 0.05em;
@@ -1262,43 +1440,45 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         .gold-card {
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
+          gap: 0.55rem;
         }
 
         .gold-table-name {
-          font-size: 0.98rem;
+          font-size: 1rem;
           font-weight: 700;
           color: var(--primary);
         }
 
         .gold-role {
-          font-size: 0.75rem;
+          font-size: 0.78rem;
+          font-weight: 600;
           color: var(--secondary);
         }
 
         .gold-desc {
-          font-size: 0.92rem;
+          font-size: 0.95rem;
           color: var(--foreground-secondary);
-          line-height: 1.6;
+          line-height: 1.65;
         }
 
         .bi-callout {
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
-          border-color: rgba(var(--primary-rgb), 0.3);
+          gap: 0.55rem;
+          border-color: rgba(var(--primary-rgb), 0.32);
         }
 
         .bi-tag {
-          font-size: 0.75rem;
+          font-size: 0.78rem;
           font-weight: 700;
           color: var(--primary);
           letter-spacing: 0.05em;
         }
 
         .bi-callout p {
+          font-size: 0.98rem;
           color: var(--foreground-secondary);
-          line-height: 1.65;
+          line-height: 1.7;
         }
 
         .issues-stack {
@@ -1310,8 +1490,8 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         .issue-card {
           display: flex;
           flex-direction: column;
-          gap: 0.9rem;
-          border-color: rgba(var(--secondary-rgb), 0.25);
+          gap: 1rem;
+          border-color: rgba(var(--secondary-rgb), 0.28);
         }
 
         .issue-header {
@@ -1324,10 +1504,10 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           font-size: 0.78rem;
           font-weight: 700;
           color: var(--secondary);
-          padding: 0.2rem 0.55rem;
-          border-radius: 4px;
+          padding: 0.24rem 0.65rem;
+          border-radius: 9999px;
           background: rgba(var(--secondary-rgb), 0.12);
-          border: 1px solid rgba(var(--secondary-rgb), 0.3);
+          border: 1px solid rgba(var(--secondary-rgb), 0.32);
         }
 
         .issue-icon {
@@ -1335,9 +1515,9 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .issue-title {
-          font-size: 1.15rem;
+          font-size: 1.18rem;
           color: var(--foreground);
-          line-height: 1.4;
+          line-height: 1.45;
         }
 
         .issue-details-grid {
@@ -1347,27 +1527,25 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .issue-detail-box {
-          padding: 0.85rem 1rem;
+          padding: 0.95rem 1.1rem;
           border-radius: 8px;
-          background: rgba(0, 0, 0, 0.16);
+          background: var(--surface-subtle);
           border: 1px solid var(--border);
-        }
-
-        :global([data-theme="light"]) .issue-detail-box {
-          background: rgba(15, 23, 42, 0.03);
+          border-left: 3px solid var(--border);
         }
 
         .resolution-box {
-          border-color: rgba(16, 185, 129, 0.3);
-          background: rgba(16, 185, 129, 0.06);
+          border-color: rgba(16, 185, 129, 0.32);
+          border-left-color: var(--accent);
+          background: rgba(16, 185, 129, 0.08);
         }
 
         .detail-label {
           display: block;
-          font-size: 0.7rem;
+          font-size: 0.72rem;
           font-weight: 700;
-          color: var(--foreground-secondary);
-          margin-bottom: 0.35rem;
+          color: var(--foreground);
+          margin-bottom: 0.4rem;
           letter-spacing: 0.06em;
         }
 
@@ -1376,9 +1554,9 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .issue-detail-box p {
-          font-size: 0.93rem;
+          font-size: 0.97rem;
           color: var(--foreground-secondary);
-          line-height: 1.6;
+          line-height: 1.68;
         }
 
         .cs-footer {
@@ -1398,7 +1576,7 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
         }
 
         .footer-kicker {
-          font-size: 0.78rem;
+          font-size: 0.8rem;
           color: var(--primary);
         }
 
@@ -1470,17 +1648,10 @@ export default function ProjectCaseStudy({ project }: ProjectCaseStudyProps) {
           color: var(--primary);
         }
 
-        .lightbox-img {
-          width: 100%;
-          height: auto;
-          border-radius: 8px;
-          background: #ffffff;
-        }
-
         .lightbox-caption {
-          font-size: 0.9rem;
+          font-size: 0.94rem;
           color: var(--foreground-secondary);
-          line-height: 1.55;
+          line-height: 1.6;
         }
       `}</style>
     </div>
